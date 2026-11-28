@@ -270,10 +270,10 @@ public class GCRLDroneAgent : Agent
         // Decoupled 3D Gaussian Perch + Broad Pull + LOS Gating
         float rDist = Mathf.Exp(-((dXZ - goalDist) * (dXZ - goalDist)) / (2f * sigmaD * sigmaD));
         float rHeight = Mathf.Exp(-((deltaY - goalHeight) * (deltaY - goalHeight)) / (2f * sigmaH * sigmaH));
-        float losFactor = 0.25f + 0.75f * _cachedHasLOS;
+        float losFactor = _cachedHasLOS;
         float rPerch = facingGate * losFactor * (0.30f * rDist + 0.30f * rHeight + 0.40f * rDist * rHeight);
-        float rBroad = 0.10f * (1f - Mathf.Clamp01(Mathf.Abs(dXZ - goalDist) / maxGoalDist))
-                     + 0.10f * (1f - Mathf.Clamp01(Mathf.Abs(deltaY - goalHeight) / maxGoalHeight));
+        float rBroad = _cachedHasLOS * (0.10f * (1f - Mathf.Clamp01(Mathf.Abs(dXZ - goalDist) / maxGoalDist))
+                     + 0.10f * (1f - Mathf.Clamp01(Mathf.Abs(deltaY - goalHeight) / maxGoalHeight)));
 
         // 2. Dynamic Approach: Triggers when further than 1.4x beyond the goal ring
         float approachThreshold = goalDist * 1.4f;
@@ -300,7 +300,9 @@ public class GCRLDroneAgent : Agent
             ? (0.15f * facingGate * rHeight * losFactor * Mathf.Clamp01(strafeSpeed / maxSpeed))
             : 0f;
 
-        float rStalk = rPerch + rBroad + rApproach + rBreach + rStrafe;
+        float rBlocked = _cachedHasLOS < 0.5f ? -0.25f : 0f;
+        
+        float rStalk = rPerch + rBroad + rApproach + rBreach + rStrafe + rBlocked;
 
         // --- STRIKE MODE ---
         // 3D closing speed + vertical dive speed
@@ -310,7 +312,7 @@ public class GCRLDroneAgent : Agent
         // terminal magnet inside 2.5m
         float rMagnet = dist3D < 2.5f ? 0.6f * Mathf.Exp(-Mathf.Pow(Mathf.Max(0f, dist3D - 1.10f), 2f) / (2f * 0.45f * 0.45f)) : 0f;
 
-        float rUrgency = -0.12f;
+        float rUrgency = -0.25f;
         float rStrike = facingGate * (rClose + rMagnet) + rUrgency;
 
         // 5. Continuous Proximity Clearance (Ground & Overhead Warning)
