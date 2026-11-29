@@ -1,0 +1,140 @@
+{
+    "goal_dist_min": {
+        "lesson_num": 3
+    },
+    "goal_dist_max": {
+        "lesson_num": 3
+    },
+    "goal_height_min": {
+        "lesson_num": 3
+    },
+    "goal_height_max": {
+        "lesson_num": 3
+    },
+    "enable_goal_resample": {
+        "lesson_num": 3
+    },
+    "target_speed_mult": {
+        "lesson_num": 3
+    },
+    "obstacle_pillars": {
+        "lesson_num": 3
+    },
+    "obstacle_beams": {
+        "lesson_num": 3
+    },
+    "min_ceiling_height": {
+        "lesson_num": 3
+    },
+    "enable_knockback": {
+        "lesson_num": 3
+    },
+    "KillerDrone": {
+        "checkpoints": [
+            {
+                "steps": 5999972,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-5999972.onnx",
+                "reward": 5.173877239227295,
+                "creation_time": 1795882885.7258768,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-5999972.pt"
+                ]
+            },
+            {
+                "steps": 6499902,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-6499902.onnx",
+                "reward": 5.670121230010409,
+                "creation_time": 1795883404.2511096,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-6499902.pt"
+                ]
+            },
+            {
+                "steps": 6999906,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-6999906.onnx",
+                "reward": 4.737213715054523,
+                "creation_time": 1795883930.3884966,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-6999906.pt"
+                ]
+            },
+            {
+                "steps": 7499980,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-7499980.onnx",
+                "reward": 5.577962122046121,
+                "creation_time": 1795884445.9325445,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-7499980.pt"
+                ]
+            },
+            {
+                "steps": 7999909,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-7999909.onnx",
+                "reward": 4.5886363059282305,
+                "creation_time": 1795884964.192802,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-7999909.pt"
+                ]
+            },
+            {
+                "steps": 8499916,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-8499916.onnx",
+                "reward": 4.8956379882897005,
+                "creation_time": 1795885480.434437,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-8499916.pt"
+                ]
+            },
+            {
+                "steps": 8999934,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-8999934.onnx",
+                "reward": 4.995022238365242,
+                "creation_time": 1795886006.6896303,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-8999934.pt"
+                ]
+            },
+            {
+                "steps": 9499993,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-9499993.onnx",
+                "reward": 5.451336212243352,
+                "creation_time": 1795886527.738012,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-9499993.pt"
+                ]
+            },
+            {
+                "steps": 9999934,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-9999934.onnx",
+                "reward": 5.2136794042430425,
+                "creation_time": 1795887040.6085825,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-9999934.pt"
+                ]
+            },
+            {
+                "steps": 10000062,
+                "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-10000062.onnx",
+                "reward": 5.2136794042430425,
+                "creation_time": 1795887040.685029,
+                "auxillary_file_paths": [
+                    "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-10000062.pt"
+                ]
+            }
+        ],
+        "final_checkpoint": {
+            "steps": 10000062,
+            "file_path": "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone.onnx",
+            "reward": 5.2136794042430425,
+            "creation_time": 1795887040.685029,
+            "auxillary_file_paths": [
+                "C:\\Users\\USER\\Unity_Games\\Ai_brain_test\\Assets\\MLModels\\GCRL_Stage4_v3\\KillerDrone\\KillerDrone-10000062.pt"
+            ]
+        }
+    },
+    "metadata": {
+        "stats_format_version": "0.3.0",
+        "mlagents_version": "0.30.0",
+        "torch_version": "2.5.1+cu121"
+    }
+}
