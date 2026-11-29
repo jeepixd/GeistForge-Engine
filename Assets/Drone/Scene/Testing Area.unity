@@ -4045,7 +4045,7 @@ PrefabInstance:
     - target: {fileID: 5424647226295204086, guid: 8f1a46b2de56ee945aad970c2fed9885, type: 3}
       propertyPath: m_Model
       value: 
-      objectReference: {fileID: 5022602860645237092, guid: 2c140c2442d5f91499a0a0fdeb685961, type: 3}
+      objectReference: {fileID: 5022602860645237092, guid: 2f2c7137fea2679459a0efc25697937c, type: 3}
     - target: {fileID: 5424647226295204086, guid: 8f1a46b2de56ee945aad970c2fed9885, type: 3}
       propertyPath: m_BrainParameters.VectorObservationSize
       value: 26
