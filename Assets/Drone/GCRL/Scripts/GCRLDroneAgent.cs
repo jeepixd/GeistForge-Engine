@@ -40,6 +40,11 @@ public class GCRLDroneAgent : Agent
     private float _cachedGroundDist = 10f;
     private float _cachedCeilingDist = 10f;
     private float _cachedHasLOS = 1f;
+
+    //read only telemetry for swarmdirector & showcase hub
+    public float CurrentPlanarDist => _cachedDXZ;
+    public float CurrentElevation => _cachedDeltaY;
+    public bool HasLineOfSight => _cachedHasLOS > 0.5f;
     private float _lastSensorUpdateTime = -1f;
 
     // action history & current step action for smoothness regularization

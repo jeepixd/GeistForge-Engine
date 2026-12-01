@@ -1179,7 +1179,7 @@ MonoBehaviour:
   maxYawRateDeg: 380
   maxYawAccelDeg: 1800
   maxSensorRange: 25
-  manualDebugControl: 0
+  manualDebugControl: 1
   goalDist: 3
   goalHeight: 2
   minGoalDist: 2
