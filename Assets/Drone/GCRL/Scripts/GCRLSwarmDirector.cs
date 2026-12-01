@@ -39,6 +39,32 @@ public class GCRLSwarmDirector : MonoBehaviour
     public SwarmRoleProfile overwatchProfile = new SwarmRoleProfile(7.5f, 4.0f, 0.0f);
 
 
+    [Header("overwatch Ring Stagger")]
+    [Tooltip("Extra distance added per additional overwatch drone so they never clump")]
+    public float staggerDistStep = 2.5f;
+    [Tooltip("Extra altitude added per additional overwatch drone.")]
+    public float staggerHeightStep = 1.2f;
+
+    [Header("tactical timmers & blend speeds")]
+    public float strikeDuration = 4.0f;
+    public float blendSpeed = 2.5f;
+    public float goalBlendSpeed = 4.0f;
+
+    [Header("tactical scoring weight")]
+    public LayerMask obstacleMask;
+    public float losBonus = 2.0f;
+    public float losBlockedPenalty = 5.0f;
+    public float blindspotWeight = 1.0f;
+    public float distancePenaltyWeight = 0.05f;
+
+    //internal state 
+    private float _strikeTimer = 0f;
+    private GCRLDroneAgent _currentStriker;
+    private readonly Dictionary<GCRLDroneAgent, DroneRole> _roles = new Dictionary<GCRLDroneAgent, DroneRole>();
+    public DroneRole GetRole(GCRLDroneAgent drone)
+    {
+        return _roles.TryGetValue(drone, out var role) ? role : DroneRole.Overwatch;
+    }
 
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
