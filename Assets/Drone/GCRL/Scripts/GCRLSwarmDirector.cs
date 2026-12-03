@@ -67,15 +67,45 @@ public class GCRLSwarmDirector : MonoBehaviour
     }
 
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    private float CalculateTacticalScore(GCRLDroneAgent drone)
     {
-        
+        if (drone == null || playerTarget == null)
+            return -999f;
+
+        Vector3 toDrone = drone.transform.position - playerTarget.transform.position;
+        float dist = toDrone.magnitude;
+        Vector3 dirToDrone = dist > 0.001f ? (toDrone / dist) : Vector3.zero;
+
+        //blind spot flank bonus (1.0= behind , -1 = directly ahead)
+        float flankScore = -Vector3.Dot(playerTarget.forward, dirToDrone);
+        bool isBlocked = Physics.Raycast(drone.transform.position, dirToDrone, dist, obstacleMask);
+        float losScore = isBlocked ? -losBlockedPenalty : losBonus;
+        float distPenalty = dist * distancePenaltyWeight;
+
+        return (flankScore * blindspotWeight) + losBonus - distPenalty;
     }
 
-    // Update is called once per frame
-    void Update()
+    private GCRLDroneAgent SelectBestCandidate(GCRLDroneAgent exclude)
     {
-        
+        if (exclude == null) return null;
+        if(drones == null || drones.Count == null) return null;
+
+        GCRLDroneAgent bestCandidate = drones[0];
+        int bestIndex = 0;
+        foreach( var drone in drones)
+        {
+            if (bestIndex != 0)
+            {
+                if(CalculateTacticalScore(drone) > CalculateTacticalScore(bestCandidate))
+                {
+                    bestCandidate = drone;
+
+                }
+
+            }
+            bestIndex++;
+        }
+        return bestCandidate;
+
     }
 }
