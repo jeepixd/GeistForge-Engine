@@ -1,6 +1,7 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 
 
@@ -88,7 +89,7 @@ public class GCRLSwarmDirector : MonoBehaviour
     private GCRLDroneAgent SelectBestCandidate(GCRLDroneAgent exclude)
     {
         if (exclude == null) return null;
-        if(drones == null || drones.Count == null) return null;
+        if(drones == null || drones.Count == 0) return null;
 
         GCRLDroneAgent bestCandidate = drones[0];
         int bestIndex = 0;
@@ -107,5 +108,13 @@ public class GCRLSwarmDirector : MonoBehaviour
         }
         return bestCandidate;
 
+    }
+    private void Start()
+    {
+        
+    }
+    private void Update()
+    {
+        if(drones == null )
     }
 }
