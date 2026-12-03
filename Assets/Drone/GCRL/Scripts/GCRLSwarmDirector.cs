@@ -106,12 +106,20 @@ public class GCRLSwarmDirector : MonoBehaviour
 
     private void Start()
     {
-        
+        _strikeTimer = 1.5f;
+        foreach(var drone in drones)
+        {
+            if (drone == null) continue;
+            drone.manualDebugControl = true;
+            if(drone.target == null)
+            {
+                drone.target = playerTarget;
+            }
+        }
+
     }
     private void Update()
     {
-        if (drones == null || drones.Count == 0) return;
-
-
+        
     }
 }
