@@ -79,42 +79,39 @@ public class GCRLSwarmDirector : MonoBehaviour
 
         //blind spot flank bonus (1.0= behind , -1 = directly ahead)
         float flankScore = -Vector3.Dot(playerTarget.forward, dirToDrone);
-        bool isBlocked = Physics.Raycast(drone.transform.position, dirToDrone, dist, obstacleMask);
+        bool isBlocked = Physics.Raycast(drone.transform.position, -dirToDrone, dist, obstacleMask);
         float losScore = isBlocked ? -losBlockedPenalty : losBonus;
         float distPenalty = dist * distancePenaltyWeight;
 
-        return (flankScore * blindspotWeight) + losBonus - distPenalty;
+        return (flankScore * blindspotWeight) + losScore - distPenalty;
     }
 
     private GCRLDroneAgent SelectBestCandidate(GCRLDroneAgent exclude)
     {
-        if (exclude == null) return null;
-        if(drones == null || drones.Count == 0) return null;
+        GCRLDroneAgent bestCandidate = null;
+        float highestScore = float.NegativeInfinity;
 
-        GCRLDroneAgent bestCandidate = drones[0];
-        int bestIndex = 0;
-        foreach( var drone in drones)
+        for(int i = 0; i < drones.Count; i++)
         {
-            if (bestIndex != 0)
+            if (drones[i] == null || (drones[i] == exclude && drones.Count > 1)) continue;
+            float score = CalculateTacticalScore(drones[i]);
+            if(score > highestScore)
             {
-                if(CalculateTacticalScore(drone) > CalculateTacticalScore(bestCandidate))
-                {
-                    bestCandidate = drone;
-
-                }
-
+                highestScore = score;
+                bestCandidate = drones[i];
             }
-            bestIndex++;
         }
-        return bestCandidate;
-
+        return bestCandidate != null ? bestCandidate : exclude;
     }
+
     private void Start()
     {
         
     }
     private void Update()
     {
-        if(drones == null )
+        if (drones == null || drones.Count == 0) return;
+
+
     }
 }
