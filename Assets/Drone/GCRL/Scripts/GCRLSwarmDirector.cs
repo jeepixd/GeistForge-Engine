@@ -1,7 +1,5 @@
 using UnityEngine;
-using System;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 
 
 
@@ -104,22 +102,130 @@ public class GCRLSwarmDirector : MonoBehaviour
         return bestCandidate != null ? bestCandidate : exclude;
     }
 
+    private void RotateStriker()
+    {
+        _currentStriker = SelectBestCandidate(_currentStriker);
+        _strikeTimer = strikeDuration;
+    }
+
     private void Start()
     {
         _strikeTimer = 1.5f;
-        foreach(var drone in drones)
+        foreach (var drone in drones)
         {
             if (drone == null) continue;
             drone.manualDebugControl = true;
-            if(drone.target == null)
+            if (drone.target == null && playerTarget != null)
             {
                 drone.target = playerTarget;
             }
         }
-
     }
+
     private void Update()
     {
-        
+        // 1. Clean and guard
+        drones.RemoveAll(d => d == null);
+        if (playerTarget == null || drones.Count == 0)
+            return;
+
+        // 2. Pick Striker (only when attackMode >= 0.5) & Flanker
+        if (attackMode >= 0.5f)
+        {
+            if (_currentStriker == null)
+            {
+                RotateStriker();
+            }
+
+            _strikeTimer -= Time.deltaTime;
+            if (_strikeTimer <= 0f)
+            {
+                RotateStriker();
+            }
+        }
+        else
+        {
+            _currentStriker = null;
+        }
+
+        GCRLDroneAgent bestFlanker = SelectBestCandidate(_currentStriker);
+        int overwatchIndex = 0;
+
+        // 3. Assign role shells and smoothly blend all 3 GCRL dials
+        for (int i = 0; i < drones.Count; i++)
+        {
+            GCRLDroneAgent drone = drones[i];
+            if (drone == null) continue;
+
+            DroneRole role;
+            SwarmRoleProfile targetProfile;
+
+            if (drone == _currentStriker)
+            {
+                role = DroneRole.Striker;
+                targetProfile = strikerProfile;
+            }
+            else if (drone == bestFlanker)
+            {
+                role = DroneRole.Flanker;
+                targetProfile = flankerProfile;
+            }
+            else
+            {
+                role = DroneRole.Overwatch;
+                targetProfile = overwatchProfile;
+                targetProfile.goalDist = Mathf.Clamp(
+                    overwatchProfile.goalDist + overwatchIndex * staggerDistStep,
+                    drone.minGoalDist, drone.maxGoalDist);
+                targetProfile.goalHeight = Mathf.Clamp(
+                    overwatchProfile.goalHeight + overwatchIndex * staggerHeightStep,
+                    drone.minGoalHeight, drone.maxGoalHeight);
+                overwatchIndex++;
+            }
+
+            _roles[drone] = role;
+            drone.manualDebugControl = true;
+            drone.aggression = Mathf.MoveTowards(drone.aggression, targetProfile.aggression, blendSpeed * Time.deltaTime);
+            drone.goalDist = Mathf.MoveTowards(drone.goalDist, targetProfile.goalDist, goalBlendSpeed * Time.deltaTime);
+            drone.goalHeight = Mathf.MoveTowards(drone.goalHeight, targetProfile.goalHeight, goalBlendSpeed * Time.deltaTime);
+        }
+    }
+
+    public void RemoveDrone(GCRLDroneAgent deadDrone)
+    {
+        if (deadDrone == null) return;
+        drones.Remove(deadDrone);
+        _roles.Remove(deadDrone);
+
+        if (_currentStriker == deadDrone)
+        {
+            _currentStriker = null;
+            if (drones.Count > 0 && attackMode >= 0.5f)
+            {
+                RotateStriker();
+            }
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        if (playerTarget == null || drones == null) return;
+
+        for (int i = 0; i < drones.Count; i++)
+        {
+            GCRLDroneAgent drone = drones[i];
+            if (drone == null) continue;
+
+            DroneRole role = GetRole(drone);
+            Gizmos.color = role == DroneRole.Striker ? Color.red
+                         : role == DroneRole.Flanker ? Color.yellow
+                         : Color.cyan;
+
+            Gizmos.DrawLine(drone.transform.position, playerTarget.position);
+            if (role == DroneRole.Striker)
+            {
+                Gizmos.DrawWireSphere(drone.transform.position, 0.6f);
+            }
+        }
     }
 }
