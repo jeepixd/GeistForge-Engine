@@ -1,0 +1,11 @@
+"Crop Spraying Drone" by vinish.dev (https://vinish.dev/free-3d-models/), CC BY 4.0
+
+Source page: https://vinish.dev/free-3d-models/drones
+Source file: https://vinish-models.pages.dev/drones/crop-spraying-drone.glb
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License URL: https://creativecommons.org/licenses/by/4.0/
+
+Commercial use: Allowed (with attribution).
+Modifications made:
+- Converted crop-spraying-drone.glb to CropSprayingDrone.fbx using Blender 5.3.1 (embedded textures, single-user rotor meshes Rotor_1..Rotor_6).
+- Added 6 empty child transforms (Nozzle_1..Nozzle_6) at each downward spray nozzle tip for Unity Particle System attachment.
